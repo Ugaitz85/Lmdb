@@ -1,6 +1,6 @@
-const CACHE = 'nuika-video-v5.0.1';
+const CACHE = 'nuika-video-v5.0.2';
 const root = self.registration.scope;
-const assets = ['./','index.html','manifest.json','nuika-video-creator-v4.html'].map(p=>new URL(p,root).href);
+const assets = ['./','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'].map(p=>new URL(p,root).href);
 self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));
 self.addEventListener('activate', e=>e.waitUntil((async()=>{
  for(const k of await caches.keys()) if((k==='nuika-v5'||k.startsWith('nuika-video-'))&&k!==CACHE) await caches.delete(k);
