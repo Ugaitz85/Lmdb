@@ -1,6 +1,15 @@
 # Dodge Blocks (Android / Jetpack Compose)
 
-Juego Android completo listo para abrir en **Android Studio** y ejecutar en emulador/dispositivo.
+Proyecto Android con pantallas, juego y persistencia implementados. **Compilación e instalación pendientes de verificar** en un entorno con Android SDK, Gradle y dispositivo.
+
+
+## Estado de verificación
+
+- Revisión estática: corregidos el tipo mutable de DataStore, el import de insets, la restauración de la pantalla y el ancho de las filas del marcador.
+- No se ha ejecutado `assembleDebug` ni un arranque real; aún no existe APK validado para distribuir.
+- Este repositorio contiene también una web Astro ajena al juego. Abre únicamente la carpeta `DodgeBlocks/` en Android Studio; no mezcles sus archivos con la raíz de la web.
+
+En un Windows 11 con Android Studio y SDK 34 instalados, abre PowerShell desde `DodgeBlocks/` y ejecuta `gradle :app:assembleDebug` si tienes Gradle en PATH. Si hay wrapper configurado en tu entorno, usa `.\gradlew.bat :app:assembleDebug`. El proyecto de esta PR no incluye wrapper; comprueba el Gradle instalado antes de ejecutar. Si compila, revisa `app/build/outputs/apk/debug/app-debug.apk` y prueba el menú, partida, pausa, puntuación y persistencia tras cerrar y abrir la app. Una compilación local no equivale por sí sola a una release firmada ni a publicación.
 
 ## Requisitos
 - Android Studio reciente (AGP **8.2.x** compatible).
