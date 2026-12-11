@@ -1,7 +1,6 @@
 package com.example.dodgeblocks.data
 
 import android.content.Context
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -76,7 +75,7 @@ class Prefs(private val context: Context) {
     suspend fun updateLeaderboardIfNeeded(newScore: Int) {
         if (newScore <= 0) return
 
-        context.dataStore.edit { prefs: Preferences ->
+        context.dataStore.edit { prefs ->
             val currentTop = decodeTop5(prefs[Keys.top5]).toMutableList()
             val currentHigh = prefs[Keys.highScore] ?: 0
 
