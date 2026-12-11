@@ -11,6 +11,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -91,11 +93,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.max
 
-private sealed interface Screen {
-    data object Menu : Screen
-    data object Game : Screen
-    data object Settings : Screen
-}
+private enum class Screen { Menu, Game, Settings }
 
 data class GamePalette(
     val background: Color,
@@ -224,7 +222,7 @@ private fun MenuScreen(
                 } else {
                     top5.take(5).forEachIndexed { i, s ->
                         Row(
-                            Modifier.fillMaxSize(),
+                            Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(text = "${i + 1}.", fontWeight = FontWeight.SemiBold)
